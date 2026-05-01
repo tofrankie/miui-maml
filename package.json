@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "description": "MAML for MIUI",
   "author": "Frankie <1426203851@qq.com>",
+  "homepage": "https://github.com/tofrankie/miui-maml",
   "license": "MIT",
   "packageManager": "pnpm@10.33.0",
   "main": "index.js",

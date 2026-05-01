@@ -1,6 +1,6 @@
 # MAML 引擎脚本文档
 
-> Last updated: 2026-05-02
+> Last updated at: 2026-05-02
 
 > 来源：https://zhuti.designer.xiaomi.com/docs/grammar/
 
