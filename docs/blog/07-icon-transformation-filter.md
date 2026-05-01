@@ -5,6 +5,7 @@
 ## 图标说明
 
 主题包中的 icons 文件包含替换的图标资源。命名规则：
+
 - **每个 APK 一个桌面图标：** 以包名命名（如 `com.android.camera.png`）
 - **每个 APK 多个桌面图标：** 以 ActivityName 命名（如 `com.google.android.maps.PlacesActivity.png`）
 - **不同包有相同 Activity：** 命名为 `ActivityName @PackageName`
@@ -20,6 +21,7 @@
 ## 功能介绍
 
 主题编辑器支持图标变换，包含两个主要功能：
+
 1. 图标形状和位置变换
 2. 图标滤镜叠加
 
@@ -30,16 +32,18 @@
 ### 图标滤镜
 
 四种滤镜类型：
+
 - **色阶调整**（Levels adjustment）
 - **色相饱和度亮度调整**（Hue/Saturation/Brightness adjustment）
 - **渐变映射**（Gradient mapping）
 - **查找边缘**（Find edges）
 
 常见滤镜组合：
+
 - 查找边缘 + 渐变映射
 - 色阶调整 + 色相饱和度亮度调整
 - 渐变映射 + 色相饱和度亮度调整
 
 ---
 
-*最近更新时间：2023/6/15*
+_最近更新时间：2023/6/15_

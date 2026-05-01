@@ -1,0 +1,7 @@
+{
+  "extends": "@tofrankie/tsconfig/node.lib.tsdown.json",
+  "compilerOptions": {
+    "lib": ["ESNext", "DOM"]
+  },
+  "include": ["src"]
+}

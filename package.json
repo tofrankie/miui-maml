@@ -2,12 +2,42 @@
   "name": "miui-maml",
   "type": "module",
   "version": "1.0.0",
+  "private": true,
+  "packageManager": "pnpm@10.33.0",
   "description": "MAML for MIUI",
   "author": "Frankie <1426203851@qq.com>",
-  "homepage": "https://github.com/tofrankie/miui-maml",
   "license": "MIT",
-  "packageManager": "pnpm@10.33.0",
-  "main": "index.js",
-  "keywords": [],
-  "scripts": {}
+  "homepage": "https://github.com/tofrankie/miui-maml",
+  "scripts": {
+    "dev": "pnpm --filter @miui-maml/app dev",
+    "build": "pnpm -r build",
+    "lint": "run-s lint:prettier lint:eslint lint:stylelint typecheck",
+    "lint:eslint": "eslint . --cache --fix",
+    "lint:prettier": "prettier . --cache --write --log-level silent",
+    "lint:stylelint": "stylelint \"**/*.{css,scss}\" --cache --fix --ignore-path .gitignore",
+    "typecheck": "pnpm -r typecheck",
+    "publint": "publint",
+    "prepare": "simple-git-hooks"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^20.5.3",
+    "@tofrankie/commitlint": "^0.0.6",
+    "@tofrankie/eslint": "^0.2.1",
+    "@tofrankie/prettier": "^0.2.0",
+    "@tofrankie/stylelint": "^0.2.0",
+    "@tofrankie/tsconfig": "^0.0.5",
+    "eslint": "^10.3.0",
+    "lint-staged": "^16.4.0",
+    "npm-run-all2": "^8.0.4",
+    "prettier": "^3.8.3",
+    "publint": "^0.3.18",
+    "simple-git-hooks": "^2.13.1",
+    "stylelint": "^17.9.1",
+    "tsdown": "^0.21.10",
+    "typescript": "^5.9.3"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "pnpm lint-staged",
+    "commit-msg": "pnpm commitlint --edit $1"
+  }
 }

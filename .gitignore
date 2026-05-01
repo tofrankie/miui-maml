@@ -1,7 +1,6 @@
 # Dependency
 node_modules/
 dist/
-.husky/_/
 .pnpm-store
 
 # Logs

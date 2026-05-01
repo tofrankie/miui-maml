@@ -9,6 +9,7 @@
 ## 数据更新策略
 
 API 基于三种情况运行：
+
 1. 本地 + 网络
 2. 仅本地数据
 3. 仅网络数据
@@ -19,42 +20,42 @@ API 基于三种情况运行：
 
 **URI 格式：** `content://weather/actualWeatherData/{dataType}/{wantOnlyCityName}`
 
-| 参数 | 值 | 说明 | 备注 |
-|------|------|------|------|
-| dataType（必填） | 1 | 检查本地数据，超过 1 小时则刷新后返回 | 默认逻辑，必须异步调用 |
-| dataType | 2 | 直接获取本地数据 | 可同步调用，建议异步 |
-| dataType | 3 | 直接获取网络数据 | 必须异步调用 |
-| wantOnlyCityName（可选） | 1/0 | 是否仅需要城市名（vs 街道级别） | 默认 0，返回精确名称 |
+| 参数                     | 值  | 说明                                  | 备注                   |
+| ------------------------ | --- | ------------------------------------- | ---------------------- |
+| dataType（必填）         | 1   | 检查本地数据，超过 1 小时则刷新后返回 | 默认逻辑，必须异步调用 |
+| dataType                 | 2   | 直接获取本地数据                      | 可同步调用，建议异步   |
+| dataType                 | 3   | 直接获取网络数据                      | 必须异步调用           |
+| wantOnlyCityName（可选） | 1/0 | 是否仅需要城市名（vs 街道级别）       | 默认 0，返回精确名称   |
 
 > 为降低功耗，如无特殊需求，请尽量使用 type 1。
 
 ## 完整字段参考
 
-| 索引 | 字段名 | 说明 | 类型 | 示例 |
-|------|--------|------|------|------|
-| 0 | publish_time | 实时天气发布时间（时间戳） | string | 1508143200000 |
-| 1 | city_id | 城市唯一标识 | string | 39.959_116.298 |
-| 2 | city_name | 城市/街道名称 | string | 安宁庄南路 |
-| 3 | description | 天气现象（实时） | string | 多云 |
-| 4 | temperature | 温度（实时） | string | 18℃ |
-| 5 | temperature_range | 温度（预报） | string | 8℃~18℃ |
-| 6 | aqilevel | AQI 等级 | int | 90 |
-| 7 | locale | 语言 | string | zh_CN |
-| 8 | weather_type | 天气类型（实时） | int/string | 1 |
-| 9 | humidity | 湿度 | int | 68% |
-| 10 | sunrise | 日出时间 | int | 80760000 |
-| 11 | sunset | 日落时间 | int | 34440000 |
-| 12 | wind | 风向和风力 | string | 东南风,2级 |
-| 13 | day | 日期偏移 | int | 1 |
-| 14 | pressure | 大气压 | int | 1016hPa |
-| 15 | timestamp | 预报天气发布时间 | string | 1508055000000 |
-| 16 | tmphighs | 最高温度（预报） | string | 18 |
-| 17 | tmplows | 最低温度（预报） | string | 8 |
-| 18 | forecast_type | 天气类型（预报） | int/string | 1 |
-| 19 | weathernamesfrom | 天气现象（预报） | string | 多云 |
-| 20 | weathernamesto | 同上 | string | - |
-| 21 | temperature_unit | 温度单位 | int | 1 |
-| 22 | water | 当前未使用（降水概率） | - | 50% |
+| 索引 | 字段名            | 说明                       | 类型       | 示例           |
+| ---- | ----------------- | -------------------------- | ---------- | -------------- |
+| 0    | publish_time      | 实时天气发布时间（时间戳） | string     | 1508143200000  |
+| 1    | city_id           | 城市唯一标识               | string     | 39.959_116.298 |
+| 2    | city_name         | 城市/街道名称              | string     | 安宁庄南路     |
+| 3    | description       | 天气现象（实时）           | string     | 多云           |
+| 4    | temperature       | 温度（实时）               | string     | 18℃            |
+| 5    | temperature_range | 温度（预报）               | string     | 8℃~18℃         |
+| 6    | aqilevel          | AQI 等级                   | int        | 90             |
+| 7    | locale            | 语言                       | string     | zh_CN          |
+| 8    | weather_type      | 天气类型（实时）           | int/string | 1              |
+| 9    | humidity          | 湿度                       | int        | 68%            |
+| 10   | sunrise           | 日出时间                   | int        | 80760000       |
+| 11   | sunset            | 日落时间                   | int        | 34440000       |
+| 12   | wind              | 风向和风力                 | string     | 东南风,2级     |
+| 13   | day               | 日期偏移                   | int        | 1              |
+| 14   | pressure          | 大气压                     | int        | 1016hPa        |
+| 15   | timestamp         | 预报天气发布时间           | string     | 1508055000000  |
+| 16   | tmphighs          | 最高温度（预报）           | string     | 18             |
+| 17   | tmplows           | 最低温度（预报）           | string     | 8              |
+| 18   | forecast_type     | 天气类型（预报）           | int/string | 1              |
+| 19   | weathernamesfrom  | 天气现象（预报）           | string     | 多云           |
+| 20   | weathernamesto    | 同上                       | string     | -              |
+| 21   | temperature_unit  | 温度单位                   | int        | 1              |
+| 22   | water             | 当前未使用（降水概率）     | -          | 50%            |
 
 ## 完整 XML 代码示例
 
@@ -117,4 +118,4 @@ API 基于三种情况运行：
 
 ---
 
-*最近更新时间：2020/12/30*
+_最近更新时间：2020/12/30_
