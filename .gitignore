@@ -24,6 +24,7 @@ coverage/
 .agents/
 .codex/
 .cursor/
+.claude/
 
 # Local
 .env
