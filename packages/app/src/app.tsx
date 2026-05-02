@@ -1,5 +1,11 @@
 import { buildMtz, extractFromDOM, generateXML, transform } from '@miui-maml/core'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import hljs from 'highlight.js/lib/core'
+import xml from 'highlight.js/lib/languages/xml'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import githubSvg from './assets/github.svg?raw'
+import 'highlight.js/styles/github.min.css'
+
+hljs.registerLanguage('xml', xml)
 
 // 从 URL 参数获取 HTML 文件名
 const params = new URLSearchParams(window.location.search)
@@ -12,8 +18,16 @@ export default function App() {
   const [error, setError] = useState('')
   const [building, setBuilding] = useState(false)
   const [iframeKey, setIframeKey] = useState(0)
-  const [splitRatio, setSplitRatio] = useState(50)
+  const [splitRatio, setSplitRatio] = useState(() => {
+    const saved = localStorage.getItem('maml-split-ratio')
+    return saved ? Number(saved) : 50
+  })
   const draggingRef = useRef(false)
+
+  const highlightedXml = useMemo(() => {
+    if (!mamlXml) return ''
+    return hljs.highlight(mamlXml, { language: 'xml' }).value
+  }, [mamlXml])
 
   const handleRefresh = useCallback(() => {
     setIframeKey(k => k + 1)
@@ -104,6 +118,10 @@ export default function App() {
   }, [])
 
   useEffect(() => {
+    localStorage.setItem('maml-split-ratio', String(splitRatio))
+  }, [splitRatio])
+
+  useEffect(() => {
     const onMouseMove = (e: MouseEvent) => {
       if (!draggingRef.current || !containerRef.current) return
       const rect = containerRef.current.getBoundingClientRect()
@@ -132,6 +150,14 @@ export default function App() {
           <span className="text-xs text-gray-500 font-mono">{htmlFile}</span>
         </div>
         <div className="flex items-center gap-2">
+          <a
+            href="https://github.com/tofrankie/miui-maml"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-gray-400 hover:text-white transition-colors w-5 h-5"
+            // eslint-disable-next-line react-dom/no-dangerously-set-innerhtml
+            dangerouslySetInnerHTML={{ __html: githubSvg }}
+          />
           <button
             onClick={handleRefresh}
             className="px-3 py-1.5 text-xs font-medium bg-gray-700 hover:bg-gray-600 rounded transition-colors"
@@ -206,8 +232,9 @@ export default function App() {
             {error ? (
               <div className="p-4 text-sm text-red-500 font-mono">{error}</div>
             ) : mamlXml ? (
-              <pre className="p-4 text-sm text-gray-800 font-mono whitespace-pre-wrap">
-                {mamlXml}
+              <pre className="p-4 text-sm text-gray-800 font-mono whitespace-pre overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                {/* eslint-disable-next-line react-dom/no-dangerously-set-innerhtml */}
+                <code dangerouslySetInnerHTML={{ __html: highlightedXml }} />
               </pre>
             ) : (
               <div className="h-full flex items-center justify-center text-gray-400 text-sm">
